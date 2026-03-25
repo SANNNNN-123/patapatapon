@@ -113,6 +113,35 @@
         transform: scale(1.08);
         transition: transform 0.05s;
       }
+      /* ── Unified flex grid: every row sums to 15 flex units ──────────────
+         Character keys (1 unit each) will all be exactly the same width.
+         Row 1: 13 chars + bksp(2)          = 15
+         Row 2: 13 chars + tab(2)            = 15
+         Row 3: 11 chars + lock(1.5)+enter(2.5) = 15
+         Row 4: 10 chars + shift(2)×2 + ↑(1) = 15
+         Row 5: ctrl+win+alt+ralt+fn+rctrl(1 each) + ←↓→(1 each) + space(6) = 15
+      ── ──────────────────────────────────────────────────────────────── */
+      #keyboard-container .hg-button {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+        max-width: none !important;
+      }
+      #keyboard-container .hg-button[data-skbtn="{bksp}"],
+      #keyboard-container .hg-button[data-skbtn="{tab}"] {
+        flex-grow: 2 !important;
+      }
+      #keyboard-container .hg-button[data-skbtn="{lock}"] {
+        flex-grow: 1.5 !important;
+      }
+      #keyboard-container .hg-button[data-skbtn="{enter}"] {
+        flex-grow: 2.5 !important;
+      }
+      #keyboard-container .hg-button[data-skbtn="{shift}"] {
+        flex-grow: 2 !important;
+      }
+      #keyboard-container .hg-button[data-skbtn="{space}"] {
+        flex-grow: 6 !important;
+      }
     </style>
 
   </head>
@@ -239,9 +268,8 @@
                 "` 1 2 3 4 5 6 7 8 9 0 - = {bksp}",
                 "{tab} q w e r t y u i o p [ ] \\",
                 "{lock} a s d f g h j k l ; ' {enter}",
-                "{shift} z x c v b n m , . / {shift}",
-                "{ctrl} {win} {alt} {space} {alt} {win} {ctrl}",
-                "{arrowleft} {arrowup} {arrowdown} {arrowright}"
+                "{shift} z x c v b n m , . / {shift} {arrowup}",
+                "{ctrl} {win} {alt} {space} {ralt} {fn} {rctrl} {arrowleft} {arrowdown} {arrowright}"
               ]
             },
             display: {
@@ -252,12 +280,15 @@
               '{lock}':       'Caps',
               '{ctrl}':       'Ctrl',
               '{alt}':        'Alt',
-              '{win}':        '⊞ Win',
+              '{win}':        'Win',
               '{space}':      'Space',
               '{arrowleft}':  '←',
               '{arrowright}': '→',
               '{arrowup}':    '↑',
-              '{arrowdown}':  '↓'
+              '{arrowdown}':  '↓',
+              '{ralt}':       'Alt',
+              '{fn}':         'Fn',
+              '{rctrl}':      'Ctrl'
             },
             physicalKeyboardHighlight: true,
             physicalKeyboardHighlightPress: true,
