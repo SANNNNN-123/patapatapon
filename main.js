@@ -20007,12 +20007,6 @@
         width = $window.width();
         height = $window.height();
         orientUserInterface();
-      }).bind("mousemove", (e) => {
-        if (embedding || url.boolean("kiosk") || document.fullscreenElement) {
-          return;
-        }
-        mouse.set(e.clientX, e.clientY);
-        showCredits();
       }).bind("keydown", (e, data) => {
         const code = e.which || data;
         if (e.metaKey && code !== 91 && code !== 92 || e.ctrlKey && code !== 17) {

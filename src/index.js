@@ -141,14 +141,6 @@ $(() => {
         height = $window.height();
         orientUserInterface();
       })
-      .bind('mousemove', (e) => {
-        if (embedding || url.boolean('kiosk') || document.fullscreenElement) {
-          return;
-        }
-
-        mouse.set(e.clientX, e.clientY);
-        showCredits();
-      })
       .bind('keydown', (e, data) => {
         const code = e.which || data;
         // Allow individual modifier keys through; block only combos (e.g. Ctrl+C)
