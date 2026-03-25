@@ -49,6 +49,77 @@
 
     <!-- styles -->
     <link rel="stylesheet" media="screen" type="text/css" href="/styles/main.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/css/index.css" />
+
+    <style>
+      #keyboard-container {
+        display: none;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 9999;
+        flex-direction: column;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.82);
+        padding: 10px 16px 14px;
+        box-shadow: 0 -6px 32px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(6px);
+      }
+      #typed-display {
+        width: 100%;
+        max-width: 960px;
+        min-height: 46px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 6px;
+        color: #fff;
+        font-size: 22px;
+        font-family: 'Courier New', monospace;
+        padding: 8px 14px;
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+        word-break: break-all;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #typed-display::after {
+        content: '|';
+        animation: kb-blink 1s step-end infinite;
+      }
+      @keyframes kb-blink { 50% { opacity: 0; } }
+      #keyboard-container .simple-keyboard {
+        width: 100%;
+        max-width: 960px;
+        background: transparent;
+        border-radius: 8px;
+        padding: 6px;
+      }
+      #keyboard-container .hg-theme-default {
+        background: transparent;
+        font-family: inherit;
+      }
+      #keyboard-container .hg-button {
+        background: rgba(255, 255, 255, 0.10);
+        color: #e8e8e8;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.22);
+        box-shadow: none;
+        border-radius: 5px;
+        height: 42px;
+        font-size: 13px;
+      }
+      #keyboard-container .hg-button:active {
+        background: rgba(255, 255, 255, 0.22);
+      }
+      #keyboard-container .hg-activeButton {
+        background: #ffd700 !important;
+        color: #111 !important;
+        border-bottom-color: #b89b00 !important;
+        transform: scale(1.08);
+        transition: transform 0.05s;
+      }
+    </style>
 
   </head>
   <body style="background: rgb(181, 181, 181);">
@@ -131,6 +202,12 @@
         <span id="loaded">0</span> / <span id="total-assets">26</span>
       </div>
     </div>
+    <!-- On-screen keyboard (fullscreen only) -->
+    <div id="keyboard-container">
+      <div id="typed-display"></div>
+      <div class="simple-keyboard"></div>
+    </div>
+
     <div class="scripts" style="display: none;">
       <script src="./third-party/url.js"></script>
       <script src="./main.min.js"></script>
@@ -155,6 +232,104 @@
           });
         })();
       </script>
+      <script src="https://cdn.jsdelivr.net/npm/simple-keyboard@latest/build/index.js"></script>
+      <script>
+        (function () {
+          var typedText = '';
+          var displayEl = document.getElementById('typed-display');
+          var container = document.getElementById('keyboard-container');
+
+          var keyboard = new SimpleKeyboard.default({
+            layout: {
+              default: [
+                "` 1 2 3 4 5 6 7 8 9 0 - = {bksp}",
+                "{tab} q w e r t y u i o p [ ] \\",
+                "{lock} a s d f g h j k l ; ' {enter}",
+                "{shift} z x c v b n m , . / {shift}",
+                "{ctrl} {win} {alt} {space} {alt} {win} {ctrl}",
+                "{arrowleft} {arrowup} {arrowdown} {arrowright}"
+              ]
+            },
+            display: {
+              '{bksp}':       '⌫',
+              '{enter}':      'Enter ↵',
+              '{shift}':      '⇧ Shift',
+              '{tab}':        'Tab ⇥',
+              '{lock}':       'Caps',
+              '{ctrl}':       'Ctrl',
+              '{alt}':        'Alt',
+              '{win}':        '⊞ Win',
+              '{space}':      'Space',
+              '{arrowleft}':  '←',
+              '{arrowright}': '→',
+              '{arrowup}':    '↑',
+              '{arrowdown}':  '↓'
+            },
+            physicalKeyboardHighlight: true,
+            physicalKeyboardHighlightPress: true,
+            physicalKeyboardHighlightBgColor: '#ffd700',
+            physicalKeyboardHighlightTextColor: '#111',
+            mergeDisplay: true
+          });
+
+          // Special-key labels for the typed display
+          var specialLabels = {
+            'Tab':        '[Tab]',
+            'Enter':      '[Enter]',
+            'CapsLock':   '[Caps]',
+            'Shift':      '[Shift]',
+            'Control':    '[Ctrl]',
+            'Meta':       '[Win]',
+            'Alt':        '[Alt]',
+            'ArrowUp':    '[↑]',
+            'ArrowDown':  '[↓]',
+            'ArrowLeft':  '[←]',
+            'ArrowRight': '[→]',
+            ' ':          ' '
+          };
+
+          document.addEventListener('keydown', function (e) {
+            if (!document.fullscreenElement) return;
+
+            var code = e.which || e.keyCode;
+
+            // Escape: clear typed text
+            if (code === 27) {
+              typedText = '';
+              displayEl.textContent = '';
+              return;
+            }
+
+            // Backspace: remove last character
+            if (code === 8) {
+              typedText = typedText.slice(0, -1);
+              displayEl.textContent = typedText;
+              return;
+            }
+
+            // Printable single character
+            if (e.key && e.key.length === 1) {
+              typedText += e.key;
+            } else if (specialLabels[e.key] !== undefined) {
+              typedText += specialLabels[e.key];
+            }
+
+            displayEl.textContent = typedText;
+          });
+
+          // Show keyboard when entering fullscreen; hide when leaving
+          document.addEventListener('fullscreenchange', function () {
+            if (document.fullscreenElement) {
+              container.style.display = 'flex';
+              typedText = '';
+              displayEl.textContent = '';
+            } else {
+              container.style.display = 'none';
+            }
+          });
+        })();
+      </script>
+
       <!-- Google tag (gtag.js) (commented out) -->
       <!--
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-FW06G1ZDXV"></script>
