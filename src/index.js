@@ -150,15 +150,48 @@ $(() => {
         showCredits();
       })
       .bind('keydown', (e, data) => {
-        if (e.metaKey || e.ctrlKey) {
+        const code = e.which || data;
+        // Allow individual modifier keys through; block only combos (e.g. Ctrl+C)
+        if ((e.metaKey && code !== 91 && code !== 92) || (e.ctrlKey && code !== 17)) {
           return;
         }
 
         e.preventDefault();
-        const code = e.which || data;
         let index;
 
         switch (code) {
+          // 1 - 9, 0
+          case 49:
+            index = '0,0';
+            break;
+          case 50:
+            index = '0,2';
+            break;
+          case 51:
+            index = '0,4';
+            break;
+          case 52:
+            index = '0,6';
+            break;
+          case 53:
+            index = '0,8';
+            break;
+          case 54:
+            index = '1,1';
+            break;
+          case 55:
+            index = '1,3';
+            break;
+          case 56:
+            index = '1,5';
+            break;
+          case 57:
+            index = '1,7';
+            break;
+          case 48:
+            index = '2,4';
+            break;
+
           // Q - P
           case 81:
             index = '0,0';
@@ -242,9 +275,84 @@ $(() => {
           case 77:
             index = '2,6';
             break;
-          // case 188:
-          //   index = '2,7';
-          //   break;
+
+          // Punctuation: ` - = [ ] \ ; ' , . /
+          case 192: // `
+            index = '2,0';
+            break;
+          case 189: // -
+            index = '2,1';
+            break;
+          case 187: // =
+            index = '2,2';
+            break;
+          case 219: // [
+            index = '2,3';
+            break;
+          case 221: // ]
+            index = '1,0';
+            break;
+          case 220: // \
+            index = '1,1';
+            break;
+          case 186: // ;
+            index = '1,2';
+            break;
+          case 222: // '
+            index = '1,3';
+            break;
+          case 188: // ,
+            index = '0,1';
+            break;
+          case 190: // .
+            index = '0,3';
+            break;
+          case 191: // /
+            index = '0,5';
+            break;
+
+          // Special / modifier keys
+          case 8:  // Backspace
+            index = '0,7';
+            break;
+          case 9:  // Tab
+            index = '0,9';
+            break;
+          case 20: // Caps Lock
+            index = '1,4';
+            break;
+          case 16: // Shift
+            index = '1,6';
+            break;
+          case 13: // Enter
+            index = '1,8';
+            break;
+          case 17: // Ctrl
+            index = '2,5';
+            break;
+          case 91: // Windows / Left Meta
+          case 92: // Right Windows
+            if (!document.fullscreenElement) {
+              index = '2,6';
+            }
+            break;
+          case 18: // Alt
+            index = '2,4';
+            break;
+
+          // Arrow keys
+          case 38: // Up
+            index = '0,0';
+            break;
+          case 40: // Down
+            index = '0,2';
+            break;
+          case 37: // Left
+            index = '0,4';
+            break;
+          case 39: // Right
+            index = '0,6';
+            break;
         }
 
         trigger(index);
@@ -279,7 +387,7 @@ $(() => {
       }
       $hint
         .find('.message')
-        .html('Press any key, A to Z or spacebar, and turn up speakers');
+        .html('Press any key on the keyboard and turn up speakers');
     }
 
     two
@@ -762,5 +870,5 @@ $(() => {
 });
 
 if (window.console && window.console.log) {
-  window.console.log('Check out the code at http://github.com/jonobr1/Patatap');
+  window.console.log('Check out the code at http://github.com/jonobr1/Patapatapon');
 }

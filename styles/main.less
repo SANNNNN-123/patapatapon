@@ -18,6 +18,36 @@ body {
   overflow: hidden;
 }
 
+#fullscreen-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: 'Lucida Grande', verdana, sans-serif;
+  font-size: 12px;
+  color: #333;
+  user-select: none;
+  pointer-events: all;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
+}
+
 #credits {
   position: absolute;
   bottom: 0;
@@ -27,12 +57,16 @@ body {
   background: #666;
   ul {
     list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     text-align: center;
     font-family: @body-family;
     font-size: @font-size * 0.75;
-    line-height: @line-height * 2;
+    line-height: 1;
+    height: 100%;
     li {
-      display: inline-block;
+      display: block;
       padding: 0 @font-size;
       color: #ccc;
       text-shadow: 1px 1px rgba(0, 0, 0, 0.1);
@@ -78,10 +112,10 @@ body {
       }
     }
     li {
-      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 0;
     }
     li:last-child {
-      border-right: 1px solid rgba(255, 255, 255, 0.1);
+      border-right: 0;
     }
   }
 }

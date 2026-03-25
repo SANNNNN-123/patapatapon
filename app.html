@@ -2,7 +2,7 @@
 <html prefix="og: http://ogp.me/ns#" itemscope itemtype="http://schema.org/CreativeWork">
   <head>
     <meta charset="utf-8">
-    <title>Patatap</title>
+    <title>Patapatapon</title>
 
     <link rel="icon" href="./images/favicon.ico" />
 
@@ -16,6 +16,10 @@
 
   </head>
   <body style="background: rgb(181, 181, 181);">
+    <button id="fullscreen-toggle" type="button" aria-label="Fullscreen">
+      <img src="./images/fullscreen.svg" alt="" />
+      <span>Fullscreen</span>
+    </button>
     <div id="content"></div>
     <div id="hint" style="display: none;">
       <p class="message"></p>
@@ -36,6 +40,27 @@
         window.url.local = true;
       </script>
       <script src="./main.js"></script>
+      <script>
+        (function () {
+          var btn = document.getElementById('fullscreen-toggle');
+          if (!btn) return;
+
+          function requestFullscreen() {
+            var el = document.documentElement;
+            if (document.fullscreenElement) return Promise.resolve();
+
+            if (el.requestFullscreen) return el.requestFullscreen();
+            if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+            if (el.msRequestFullscreen) return el.msRequestFullscreen();
+
+            return Promise.reject(new Error('Fullscreen not supported'));
+          }
+
+          btn.addEventListener('click', function () {
+            requestFullscreen().catch(function () {});
+          });
+        })();
+      </script>
       <!-- TODO: Add Analytics -->
     </div>
   </body>

@@ -1,5 +1,5 @@
 {
-  "name": "patatap",
+  "name": "patapatapon",
   "version": "2.0.0",
   "description": "A collection of two dimensional animations that are triggered by sound.",
   "main": "index.js",
@@ -9,19 +9,19 @@
     "dev": "concurrently --kill-others \"npm run less\" \"npm run serve\"",
     "build": "node ./utils/build",
     "predeploy": "npm run build",
-    "deploy": "gcloud app deploy app.yaml --project=pat-a-tap",
+    "deploy": "gcloud app deploy app.yaml --project=patapatapon",
     "lint": "eslint . --fix"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/jonobr1/Patatap.git"
+    "url": "git+https://github.com/jonobr1/Patapatapon.git"
   },
   "author": "jonobr1",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/jonobr1/Patatap/issues"
+    "url": "https://github.com/jonobr1/Patapatapon/issues"
   },
-  "homepage": "https://github.com/jonobr1/Patatap#readme",
+  "homepage": "https://github.com/jonobr1/Patapatapon#readme",
   "dependencies": {
     "@tweenjs/tween.js": "^21.0.0",
     "jquery": "^3.7.1",
