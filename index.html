@@ -52,14 +52,20 @@
 
   </head>
   <body style="background: rgb(181, 181, 181);">
+    <button id="fullscreen-toggle" type="button" aria-label="Fullscreen">
+      <img src="/images/fullscreen.svg" alt="" />
+      <span>Fullscreen</span>
+    </button>
     <h1 style="width: 0; height: 0; overflow: hidden;">
       Patatap is a portable animation and sound kit. With the touch of a finger create melodies charged with moving shapes. Warning: contains flashing images.
     </h1>
-    <div id="credits" style="display: none;">
+    <div id="credits" style="display: block; z-index: 999;">
       <ul>
-        <li>
-          <div class="credits-title">Keyboard Magic Playground</div>
-          <div class="credits-author">Made by zuhairsan</div>
+        <li class="credits-left">
+          <strong>Keyboard Magic Playground</strong>
+        </li>
+        <li class="credits-right">
+          <strong>Modified by zuhairsan</strong>
         </li>
       </ul>
       <!-- Keep merchandise hook for app logic, but hide it from the visible footer -->
@@ -128,6 +134,27 @@
     <div class="scripts" style="display: none;">
       <script src="./third-party/url.js"></script>
       <script src="./main.min.js"></script>
+      <script>
+        (function () {
+          var btn = document.getElementById('fullscreen-toggle');
+          if (!btn) return;
+
+          function requestFullscreen() {
+            var el = document.documentElement;
+            if (document.fullscreenElement) return Promise.resolve();
+
+            if (el.requestFullscreen) return el.requestFullscreen();
+            if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+            if (el.msRequestFullscreen) return el.msRequestFullscreen();
+
+            return Promise.reject(new Error('Fullscreen not supported'));
+          }
+
+          btn.addEventListener('click', function () {
+            requestFullscreen().catch(function () {});
+          });
+        })();
+      </script>
       <!-- Google tag (gtag.js) (commented out) -->
       <!--
       <script async src="https://www.googletagmanager.com/gtag/js?id=G-FW06G1ZDXV"></script>
