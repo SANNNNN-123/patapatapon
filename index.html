@@ -79,6 +79,9 @@
         animation: kb-blink 1s step-end infinite;
       }
       @keyframes kb-blink { 50% { opacity: 0; } }
+      :fullscreen #credits { display: none !important; }
+      :-webkit-full-screen #credits { display: none !important; }
+      :-ms-fullscreen #credits { display: none !important; }
       #keyboard-container .simple-keyboard {
         width: 100%;
         max-width: 960px;
