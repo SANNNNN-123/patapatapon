@@ -61,19 +61,17 @@
         z-index: 9999;
         flex-direction: column;
         align-items: center;
-        background: rgba(0, 0, 0, 0.82);
+        background: transparent;
         padding: 10px 16px 14px;
-        box-shadow: 0 -6px 32px rgba(0, 0, 0, 0.6);
-        backdrop-filter: blur(6px);
       }
       #typed-display {
         width: 100%;
         max-width: 960px;
         min-height: 46px;
-        background: rgba(255, 255, 255, 0.07);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(0, 0, 0, 0.18);
+        border: 1px solid rgba(0, 0, 0, 0.2);
         border-radius: 6px;
-        color: #fff;
+        color: #111;
         font-size: 22px;
         font-family: 'Courier New', monospace;
         padding: 8px 14px;
@@ -83,9 +81,11 @@
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;
+        text-transform: uppercase;
       }
       #typed-display::after {
         content: '|';
+        color: #333;
         animation: kb-blink 1s step-end infinite;
       }
       @keyframes kb-blink { 50% { opacity: 0; } }
@@ -101,16 +101,17 @@
         font-family: inherit;
       }
       #keyboard-container .hg-button {
-        background: rgba(255, 255, 255, 0.10);
-        color: #e8e8e8;
-        border-bottom: 3px solid rgba(255, 255, 255, 0.22);
-        box-shadow: none;
+        background: rgba(255, 255, 255, 0.55);
+        color: #222;
+        border-bottom: 3px solid rgba(0, 0, 0, 0.18);
+        box-shadow: 0 1px 3px rgba(0,0,0,0.15);
         border-radius: 5px;
         height: 42px;
         font-size: 13px;
+        text-transform: uppercase;
       }
       #keyboard-container .hg-button:active {
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.8);
       }
       #keyboard-container .hg-activeButton {
         background: #ffd700 !important;
