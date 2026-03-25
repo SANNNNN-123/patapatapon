@@ -65,23 +65,13 @@
         padding: 10px 16px 14px;
       }
       #typed-display {
-        width: 100%;
-        max-width: 960px;
-        min-height: 46px;
-        background: rgba(0, 0, 0, 0.18);
-        border: 1px solid rgba(0, 0, 0, 0.2);
-        border-radius: 6px;
         color: #111;
-        font-size: 22px;
+        font-size: 28px;
         font-family: 'Courier New', monospace;
-        padding: 8px 14px;
-        margin-bottom: 10px;
-        letter-spacing: 2px;
-        word-break: break-all;
-        overflow: hidden;
-        white-space: nowrap;
-        text-overflow: ellipsis;
+        margin-bottom: 8px;
+        letter-spacing: 4px;
         text-transform: uppercase;
+        text-shadow: 0 1px 4px rgba(255,255,255,0.6);
       }
       #typed-display::after {
         content: '|';
@@ -313,6 +303,11 @@
               typedText += e.key;
             } else if (specialLabels[e.key] !== undefined) {
               typedText += specialLabels[e.key];
+            }
+
+            // Keep only the last 10 characters (sliding window)
+            if (typedText.length > 10) {
+              typedText = typedText.slice(-10);
             }
 
             displayEl.textContent = typedText;
