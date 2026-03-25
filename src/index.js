@@ -159,6 +159,38 @@ $(() => {
         let index;
 
         switch (code) {
+          // 1 - 9, 0
+          case 49:
+            index = '0,0';
+            break;
+          case 50:
+            index = '0,2';
+            break;
+          case 51:
+            index = '0,4';
+            break;
+          case 52:
+            index = '0,6';
+            break;
+          case 53:
+            index = '0,8';
+            break;
+          case 54:
+            index = '1,1';
+            break;
+          case 55:
+            index = '1,3';
+            break;
+          case 56:
+            index = '1,5';
+            break;
+          case 57:
+            index = '1,7';
+            break;
+          case 48:
+            index = '2,4';
+            break;
+
           // Q - P
           case 81:
             index = '0,0';
@@ -279,7 +311,7 @@ $(() => {
       }
       $hint
         .find('.message')
-        .html('Press any key, A to Z or spacebar, and turn up speakers');
+        .html('Press any key, A to Z, 0 to 9, or spacebar, and turn up speakers');
     }
 
     two
