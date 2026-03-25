@@ -20008,7 +20008,7 @@
         height = $window.height();
         orientUserInterface();
       }).bind("mousemove", (e) => {
-        if (embedding || url.boolean("kiosk")) {
+        if (embedding || url.boolean("kiosk") || document.fullscreenElement) {
           return;
         }
         mouse.set(e.clientX, e.clientY);
