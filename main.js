@@ -20189,7 +20189,9 @@
           case 91:
           // Windows / Left Meta
           case 92:
-            index2 = "2,6";
+            if (!document.fullscreenElement) {
+              index2 = "2,6";
+            }
             break;
           case 18:
             index2 = "2,4";

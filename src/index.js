@@ -332,7 +332,9 @@ $(() => {
             break;
           case 91: // Windows / Left Meta
           case 92: // Right Windows
-            index = '2,6';
+            if (!document.fullscreenElement) {
+              index = '2,6';
+            }
             break;
           case 18: // Alt
             index = '2,4';
